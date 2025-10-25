@@ -1,0 +1,74 @@
+{
+  "parameters": [
+    {
+      "pragma": "PIPELINE",
+      "parameter": "II",
+      "current_value": 1,
+      "range": [1, 2, 4, 8],
+      "line": 42
+    },
+    {
+      "pragma": "PIPELINE",
+      "parameter": "II",
+      "current_value": 1,
+      "range": [1, 2, 4, 8],
+      "line": 56
+    },
+    {
+      "pragma": "PIPELINE",
+      "parameter": "II",
+      "current_value": 1,
+      "range": [1, 2, 4, 8],
+      "line": 87
+    },
+    {
+      "pragma": "UNROLL",
+      "parameter": "factor",
+      "current_value": 2,
+      "range": [1, 2, 4, 8],
+      "line": 84
+    },
+    {
+      "pragma": "PIPELINE",
+      "parameter": "II",
+      "current_value": 1,
+      "range": [1, 2, 4, 8],
+      "line": 107
+    },
+    {
+      "pragma": "PIPELINE",
+      "parameter": "II",
+      "current_value": 1,
+      "range": [1, 2, 4, 8],
+      "line": 122
+    },
+    {
+      "pragma": "ARRAY_PARTITION",
+      "parameter": "type",
+      "current_value": "complete",
+      "range": ["complete", "block", "cyclic"],
+      "line": 33
+    },
+    {
+      "pragma": "ARRAY_PARTITION",
+      "parameter": "type",
+      "current_value": "complete",
+      "range": ["complete", "block", "cyclic"],
+      "line": 72
+    },
+    {
+      "pragma": "ARRAY_PARTITION",
+      "parameter": "type",
+      "current_value": "complete",
+      "range": ["complete", "block", "cyclic"],
+      "line": 113
+    },
+    {
+      "pragma": "ARRAY_PARTITION",
+      "parameter": "type",
+      "current_value": "complete",
+      "range": ["complete", "block", "cyclic"],
+      "line": 114
+    }
+  ]
+}

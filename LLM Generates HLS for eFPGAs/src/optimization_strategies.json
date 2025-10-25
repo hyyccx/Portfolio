@@ -1,0 +1,174 @@
+{
+    "strategies": [
+      {
+        "name": "Loop Pipelining",
+        "introduction": "Enables simultaneous execution of operations from different loop iterations.",
+        "application_scenes": "Suitable for loops with operations that can be overlapped.",
+        "parameter_description": "#pragma HLS PIPELINE II=<interval> - Sets the initiation interval between pipeline stages.",
+        "examples": "for(int i = 0; i < N; i++) {\n    #pragma HLS PIPELINE II=1\n    result[i] = data[i] * factor;\n}"
+      },
+      {
+        "name": "Loop Unrolling",
+        "introduction": "Creates multiple copies of the loop body to execute operations in parallel.",
+        "application_scenes": "Effective for loops with independent iterations that can be executed in parallel.",
+        "parameter_description": "#pragma HLS UNROLL factor=<factor> - Specifies how many loop iterations to unroll.",
+        "examples": "for(int i = 0; i < N; i++) {\n    #pragma HLS UNROLL factor=4\n    result[i] = data[i] * factor;\n}"
+      },
+      {
+        "name": "Array Partitioning",
+        "introduction": "Splits an array into multiple smaller arrays or individual elements to increase memory access parallelism.",
+        "application_scenes": "Beneficial when multiple array elements need to be accessed simultaneously.",
+        "parameter_description": "#pragma HLS ARRAY_PARTITION variable=<array> <type> factor=<factor> dim=<dimension>",
+        "examples": "int A[100];\n#pragma HLS ARRAY_PARTITION variable=A complete dim=1"
+      },
+      
+      {
+        "name": "Dataflow Optimization",
+        "introduction": "Enables task-level pipelining by allowing functions or loops to execute concurrently.",
+        "application_scenes": "Suitable for designs with a sequence of functions or loops that process data in a producer-consumer relationship.",
+        "parameter_description": "#pragma HLS DATAFLOW - Applied at the function level.",
+        "examples": "void top_function() {\n    #pragma HLS DATAFLOW\n    stage1(in, buffer1);\n    stage2(buffer1, buffer2);\n    stage3(buffer2, out);\n}"
+      },
+
+      {
+        "name": "Interface Optimization",
+        "introduction": "Specifies the interface type for function arguments and return values.",
+        "application_scenes": "Used to control how data is transferred between the FPGA and external systems.",
+        "parameter_description": "#pragma HLS INTERFACE mode=<mode> port=<port>",
+        "examples": "void top_function(int *input, int *output) {\n    #pragma HLS INTERFACE m_axi port=input offset=slave bundle=gmem0\n    #pragma HLS INTERFACE m_axi port=output offset=slave bundle=gmem1\n    #pragma HLS INTERFACE s_axilite port=return\n}"
+      },
+      {
+        "name": "Loop Flattening",
+        "introduction": "Combines nested loops into a single loop to reduce loop control overhead.",
+        "application_scenes": "Applicable to perfect and imperfect loops where only the innermost loop contains loop body content.",
+        "parameter_description": "#pragma HLS LOOP_FLATTEN - Applied to nested loops.",
+        "examples": "void foo (num_samples, ...) {\n    int i; ...\n    loop_1: for(i=0; i < num_samples; i++) {\n        #pragma HLS loop_flatten\n        ...\n        result = a + b;\n    }\n}"
+      },
+      {
+        "name": "Loop Merging",
+        "introduction": "Merges consecutive loops into a single loop, reducing overall latency and improving logic optimization.",
+        "application_scenes": "Applicable to consecutive loops where loop boundaries have the same values or share the maximum constant value.",
+        "parameter_description": "#pragma HLS LOOP_MERGE - Optional parameter force to forcefully merge loops.",
+        "examples": "void foo (num_samples, ...) {\n    #pragma HLS loop_merge\n    int i;\n    ...\n    loop_1: for(i=0; i < num_samples; i++) {\n        // Loop body\n    }\n}"
+      },
+      {
+        "name": "Array Mapping",
+        "introduction": "Combines multiple smaller arrays into a larger array, optimizing Block RAM resource utilization.",
+        "application_scenes": "When there are multiple smaller arrays and Block RAM usage needs to be optimized in FPGA design.",
+        "parameter_description": "#pragma HLS ARRAY_MAP variable=<name> instance=<instance> <mode>",
+        "examples": "void foo (...) {\n    int8 array1[M];\n    int12 array2[N];\n    #pragma HLS ARRAY_MAP variable=array1 instance=array3 horizontal\n    #pragma HLS ARRAY_MAP variable=array2 instance=array3 horizontal\n}"
+      },
+      {
+        "name": "Array Reshaping",
+        "introduction": "Reshapes arrays by combining array partitioning and vertical array mapping effects, creating a new array with fewer elements but larger bit width.",
+        "application_scenes": "When optimizing parallel access to arrays for improved performance while reducing the number of Block RAMs.",
+        "parameter_description": "#pragma HLS ARRAY_RESHAPE variable=<name> <type> factor=<factor> dim=<dimension>",
+        "examples": "#pragma HLS array_reshape variable=AB block factor=4"
+      },
+      {
+        "name": "HLS Stream",
+        "introduction": "Specifies the implementation approach for array variables, using FIFOs instead of RAM for arrays, providing a more efficient communication mechanism.",
+        "application_scenes": "When dealing with data that is used or generated sequentially, enhancing communication efficiency.",
+        "parameter_description": "#pragma HLS STREAM variable=<variable> depth=<int> dim=<int>",
+        "examples": "#pragma HLS STREAM variable=A\n#pragma HLS STREAM variable=B depth=12"
+      },
+      {
+        "name": "HLS Dependence",
+        "introduction": "Directive used to control loop dependencies, providing additional information to overcome loop carry dependencies.",
+        "application_scenes": "Used when automatic dependency detection by Vivado HLS is inaccurate or overly conservative.",
+        "parameter_description": "#pragma HLS dependence variable=<variable> <type> <direction> <dependent>",
+        "examples": "#pragma HLS dependence variable=buff_A inter false\n#pragma HLS dependence variable=Var1 intra false"
+      },
+      {
+        "name": "HLS Inline",
+        "introduction": "Directive to control the inlining behavior of functions by inserting code directly at the call site, eliminating function hierarchy.",
+        "application_scenes": "When eliminating function call hierarchy in RTL generation to improve code execution efficiency.",
+        "parameter_description": "#pragma HLS INLINE [region] [recursive] [off]",
+        "examples": "void foo_top { a, b, c, d} {\n#pragma HLS inline region\n..."
+      },
+      {
+        "name": "HLS Data Pack",
+        "introduction": "Packs data fields of a structure into a scalar with wider bit width, reducing memory required while allowing simultaneous read/write to all members.",
+        "application_scenes": "Optimizing memory layout of structures to reduce storage space requirements and improve memory access efficiency.",
+        "parameter_description": "#pragma HLS DATA_PACK variable=<variable> [instance=<name>] [<byte_pad>]",
+        "examples": "typedef struct {\n    unsigned char R, G, B;\n} pixel;\npixel AB[17];\n#pragma HLS data_pack variable=AB"
+      },
+      {
+        "name": "HLS Resource",
+        "introduction": "Specifies particular library resources (cores) for implementing variables in RTL.",
+        "application_scenes": "When needing to explicitly specify a particular core from the library for implementing a specific operation.",
+        "parameter_description": "#pragma HLS RESOURCE variable=<variable> core=<core> latency=<int>",
+        "examples": "int foo(int a, int b) {\n    int c, d;\n    #pragma HLS RESOURCE variable=c latency=2\n    c = a * b;\n    d = a * c;\n    return d;\n}"
+      }
+    ],
+    "bfs_task_pipeline_strategies": [
+      {
+        "name": "Read-Compute-Write",
+        "description": "Partitioning the code into three stages for reading, computing, and writing",
+        "stages": [
+          "read_dataflow: Read the data",
+          "compute_dataflow: Process the data",
+          "write_dataflow: Write the output to the main memory"
+        ]
+      },
+      {
+        "name": "Dependency Analysis Method",
+        "description": "Determining parallel possibilities by analyzing program data flow and dependencies",
+        "steps": [
+          "Analyze program data flow",
+          "Identify data dependencies between stages",
+          "Determine which processes can be executed in parallel or pipeline"
+        ]
+      },
+      {
+        "name": "Independent Stage Identification",
+        "description": "Identifying and maximizing the parallelism of independent stages",
+        "steps": [
+          "Identify independent stages: Look for stages without data dependencies that can be executed concurrently",
+          "Identify dependencies: Understand the order in which stages should be executed",
+          "Pipeline initialization and cleanup: Consider whether these stages can be pipelined as well"
+        ]
+      },
+      {
+        "name": "Loop Granularity Splitting",
+        "description": "Parallel splitting method based on loop granularity",
+        "examples": [
+          "Each iteration of the loop is treated as a stage",
+          "The traversal of the first and second half of the loop is considered as a stage",
+          "Each layer loop is considered as a stage",
+          "Multiple layers of loops work together to form a stage"
+        ]
+      }
+    ],
+    "memory_optimization": {
+      "description": "Memory optimization is a crucial aspect of FPGA design, involving efficient management of data storage and access to enhance accelerator performance.",
+      "techniques": [
+        "Add cache mechanism to remove redundant memory accesses",
+        "Consider tag, index and tag in cache addressing"
+      ]
+    },
+    "pragma_details": {
+      "allocation": {
+        "overview": "Compilation directive to restrict the allocation of hardware resources within implemented kernels, allowing specification of instance limits.",
+        "application_scenes": [
+          "When needing to limit hardware resource instances in specific functions, loops, or code regions",
+          "Controlling resource usage by limiting instance count for hardware-level optimization"
+        ],
+        "parameters": {
+          "instances": "Specifies names of functions, operators, or kernels to be restricted",
+          "limit": "Specifies the limit on the number of instances to be used in the kernel",
+          "type": "Specifies the allocation type applied (function, operation, core)"
+        },
+        "example": "#pragma HLS allocation instances=foo limit=2 function"
+      }
+    },
+    "bfs_kernel_example": {
+      "original": "static void bfs_kernel(\n    char *depth, const int *rpao, const int *ciao, \n    int  *frontier_size, int vertex_num, const char level, \n    const char level_plus1\n) {\n    int start, end;\n    int ngb_vidx;\n    char ngb_depth;\n    int counter = 0;\n    loop1: for (int i = 0; i < vertex_num; i++) {\n        char d = depth[i];\n        if (d == level) {\n            counter++;\n            start = rpao[i];\n            end = rpao[i + 1];\n            loop2: for (int j = start; j < end; j++) {\n                ngb_vidx = ciao[j];\n                ngb_depth = depth[ngb_vidx];\n                if (ngb_depth == -1) {\n                    depth[ngb_vidx] = level_plus1;\n                }\n            }\n        }\n    }\n    *frontier_size = counter;\n}",
+      "optimized_structure": {
+        "stage1": "void read_frontier_vertex(...) {\n    for (int i = 0; i < vertex_num; i++) {\n        if (d == level) {\n            frontier_stream << i;\n        }\n    }\n}",
+        "stage2": "void read_rpao(...) {\n    while (!frontier_stream.empty()) {\n        int idx = frontier_stream.read();\n        int start = rpao[idx];\n        int end = rpao[idx + 1];\n        start_stream << start;\n        end_stream << end;\n    }\n}",
+        "stage3": "void traverse(...) {\n    while (!start_stream.empty() && !end_stream.empty()) {\n        int start = start_stream.read();\n        int end = end_stream.read();\n        for (int j = start; j < end; j++) {\n            ngb_vidx = ciao[j];\n            ngb_depth = depth[ngb_vidx];\n            if (ngb_depth == -1) {\n                depth[ngb_vidx] = level_plus1;\n            }\n        }\n    }\n}"
+      }
+    }
+    
+  }

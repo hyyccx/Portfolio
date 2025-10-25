@@ -1,0 +1,53 @@
+{
+  "parameters": [
+    {
+      "pragma": "PIPELINE",
+      "parameter": "II",
+      "current_value": 1,
+      "range": [1, 2, 4, 8],
+      "line": 14
+    },
+    {
+      "pragma": "PIPELINE",
+      "parameter": "II",
+      "current_value": 1,
+      "range": [1, 2, 4, 8],
+      "line": 19
+    },
+    {
+      "pragma": "PIPELINE",
+      "parameter": "II",
+      "current_value": 1,
+      "range": [1, 2, 4, 8],
+      "line": 24
+    },
+    {
+      "pragma": "PIPELINE",
+      "parameter": "II",
+      "current_value": 1,
+      "range": [1, 2, 4, 8],
+      "line": 28
+    },
+    {
+      "pragma": "PIPELINE",
+      "parameter": "II",
+      "current_value": 1,
+      "range": [1, 2, 4, 8],
+      "line": 38
+    },
+    {
+      "pragma": "ARRAY_PARTITION",
+      "parameter": "type",
+      "current_value": "complete",
+      "range": ["complete", "block", "cyclic"],
+      "line": 8
+    },
+    {
+      "pragma": "ARRAY_PARTITION",
+      "parameter": "type",
+      "current_value": "complete",
+      "range": ["complete", "block", "cyclic"],
+      "line": 33
+    }
+  ]
+}
